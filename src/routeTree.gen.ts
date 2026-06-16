@@ -9,8 +9,26 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ToolRouteImport } from './routes/tool'
+import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as KhoaHocRouteImport } from './routes/khoa-hoc'
 import { Route as IndexRouteImport } from './routes/index'
 
+const ToolRoute = ToolRouteImport.update({
+  id: '/tool',
+  path: '/tool',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KhoaHocRoute = KhoaHocRouteImport.update({
+  id: '/khoa-hoc',
+  path: '/khoa-hoc',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +37,61 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/khoa-hoc': typeof KhoaHocRoute
+  '/pricing': typeof PricingRoute
+  '/tool': typeof ToolRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/khoa-hoc': typeof KhoaHocRoute
+  '/pricing': typeof PricingRoute
+  '/tool': typeof ToolRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/khoa-hoc': typeof KhoaHocRoute
+  '/pricing': typeof PricingRoute
+  '/tool': typeof ToolRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/khoa-hoc' | '/pricing' | '/tool'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/khoa-hoc' | '/pricing' | '/tool'
+  id: '__root__' | '/' | '/khoa-hoc' | '/pricing' | '/tool'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  KhoaHocRoute: typeof KhoaHocRoute
+  PricingRoute: typeof PricingRoute
+  ToolRoute: typeof ToolRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/tool': {
+      id: '/tool'
+      path: '/tool'
+      fullPath: '/tool'
+      preLoaderRoute: typeof ToolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/khoa-hoc': {
+      id: '/khoa-hoc'
+      path: '/khoa-hoc'
+      fullPath: '/khoa-hoc'
+      preLoaderRoute: typeof KhoaHocRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,6 +104,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  KhoaHocRoute: KhoaHocRoute,
+  PricingRoute: PricingRoute,
+  ToolRoute: ToolRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
